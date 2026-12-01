@@ -5,8 +5,23 @@ then builds and pushes the Docker image to GitHub Container Registry.
 
 ## [Unreleased]
 
+## [1.28.0] - 2026-12-01
+
+A node's documents for the UI, such as the EV charging cost report
+([I65](https://github.com/Revolutionized-IoT2/.github/blob/main/docs/increments/phase-4b.md#i65-charging-sessions-card-s)).
+
+- Added: `GET /api/nodes/{id}/documents` (the node's `NodeDocument` list) and `GET /api/nodes/{id}/documents/{name}` (the
+  file, at most 20 MB), Viewer, through `NodeDocumentService`. A name that isn't a plain document name (`NodeDocuments`)
+  is `400` without asking the node; an offline node or a missing document `404`; a node that fails or doesn't answer
+  `502`. Needs RIoT2.Net.Node 2.5.0 for the files. Built on `RIoT2.Core.*` 2.5.0. Tests: `NodeDocumentServiceTests` in
+  RIoT2.Tests.
+
+## [1.27.0] - 2026-11-14
+
+The changes of 1.25.0, 1.26.0 and 1.27.0 (all 2026-11-14), not split by version.
+
 Dashboard and workflow building over MCP ([I60](https://github.com/Revolutionized-IoT2/.github/blob/main/docs/increments/phase-4b.md#i60-dashboard-and-workflow-building-over-mcp-m),
-[ADR 0018](https://github.com/Revolutionized-IoT2/.github/blob/main/docs/adr/0018-mcp-server-and-remote-ai-access.md), amended). Additive. Planned as 1.25.0.
+[ADR 0018](https://github.com/Revolutionized-IoT2/.github/blob/main/docs/adr/0018-mcp-server-and-remote-ai-access.md), amended). Additive.
 
 - Added: the MCP tool group `dashboard` (Admin, off by default): `get_dashboard`, `list_dashboard_cards`, the page
   tools (add, update, remove), the card tools (add, update, move, remove), `save_dashboard`, `list_dashboard_versions`
@@ -23,11 +38,6 @@ Dashboard and workflow building over MCP ([I60](https://github.com/Revolutionize
 - Added: the MCP tools `list_workflow_activities` and `get_workflow_activity` (group `workflows`), from the designer's
   activity catalog, with an example activity and connection for the definition model.
 - Changed: the MCP activity log's target also reads `cardId`, `pageId` and `versionId`.
-- Added: a node's documents (RIoT2.Core 2.5.0), such as the EV charging cost report:
-  `GET /api/nodes/{id}/documents` (the node's `NodeDocument` list) and `GET /api/nodes/{id}/documents/{name}` (the file,
-  at most 20 MB), Viewer, through `NodeDocumentService`. A name that isn't a plain document name (`NodeDocuments`) is
-  `400` without asking the node; an offline node or a missing document `404`; a node that fails or doesn't answer
-  `502`. Built on `RIoT2.Core.*` 2.5.0. Tests: `NodeDocumentServiceTests` in RIoT2.Tests.
 
 ## [1.24.0] - 2026-11-05
 
