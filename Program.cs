@@ -76,6 +76,8 @@ builder.Services.AddSingleton<IOrchestratorConfigurationService>(s => s.GetRequi
 builder.Services.AddSingleton<RIoT2.Net.Orchestrator.Services.Health.NodeHistory>();
 builder.Services.AddSingleton<RIoT2.Net.Orchestrator.Services.Health.SystemHealthService>();
 builder.Services.AddSingleton<IOnlineNodeService, OnlineNodeService>();
+// The documents of nodes, such as the charging cost report (Core 2.5.0), passed on to the UI.
+builder.Services.AddSingleton<NodeDocumentService>();
 // Device account sign-in (Core 2.4.0): the pending states, in memory, and the calls to nodes.
 builder.Services.AddSingleton<DeviceAuthorizationStateStore>();
 builder.Services.AddSingleton<DeviceAuthorizationService>();

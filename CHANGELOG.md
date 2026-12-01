@@ -23,6 +23,11 @@ Dashboard and workflow building over MCP ([I60](https://github.com/Revolutionize
 - Added: the MCP tools `list_workflow_activities` and `get_workflow_activity` (group `workflows`), from the designer's
   activity catalog, with an example activity and connection for the definition model.
 - Changed: the MCP activity log's target also reads `cardId`, `pageId` and `versionId`.
+- Added: a node's documents (RIoT2.Core 2.5.0), such as the EV charging cost report:
+  `GET /api/nodes/{id}/documents` (the node's `NodeDocument` list) and `GET /api/nodes/{id}/documents/{name}` (the file,
+  at most 20 MB), Viewer, through `NodeDocumentService`. A name that isn't a plain document name (`NodeDocuments`) is
+  `400` without asking the node; an offline node or a missing document `404`; a node that fails or doesn't answer
+  `502`. Built on `RIoT2.Core.*` 2.5.0. Tests: `NodeDocumentServiceTests` in RIoT2.Tests.
 
 ## [1.24.0] - 2026-11-05
 

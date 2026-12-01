@@ -45,6 +45,23 @@ namespace RIoT2.Net.Orchestrator.Controllers
             return new OkObjectResult(statuses);
         }
 
+        /// <summary>The documents a node's devices wrote, such as the monthly charging cost report (Core 2.5.0).</summary>
+        [HttpGet("{id}/documents")]
+        public async Task<IActionResult> GetNodeDocumentsAsync(string id, [FromServices] NodeDocumentService documents, CancellationToken cancellationToken)
+        {
+            var result = await documents.ListAsync(id, cancellationToken);
+            return result.Succeeded ? Ok(result.Value) : StatusCode(result.StatusCode, new { message = result.Message });
+        }
+
+        /// <summary>Downloads one of a node's documents by its name.</summary>
+        [HttpGet("{id}/documents/{name}")]
+        public async Task<IActionResult> GetNodeDocumentAsync(string id, string name, [FromServices] NodeDocumentService documents,
+            CancellationToken cancellationToken)
+        {
+            var result = await documents.GetAsync(id, name, cancellationToken);
+            return result.Succeeded ? File(result.Value!, result.ContentType!, name) : StatusCode(result.StatusCode, new { message = result.Message });
+        }
+
         [HttpGet("online")]
         public IActionResult GetOnlineNodes()
         {
