@@ -123,7 +123,7 @@ namespace RIoT2.Net.Orchestrator.Services.Llm
             }
 
             var body = new JsonObject { ["messages"] = messages };
-            if (connection.Provider != LlmProviders.AzureOpenAI)
+            if (connection.Provider != LlmProviders.AzureOpenAI || IsAzureV1())
                 body["model"] = connection.Model;
             // OpenAI's newer models only take max_completion_tokens; compatible servers know max_tokens.
             body[connection.Provider == LlmProviders.OpenAICompatible ? "max_tokens" : "max_completion_tokens"] =
@@ -167,8 +167,14 @@ namespace RIoT2.Net.Orchestrator.Services.Llm
                 HttpLanguageModels.Int(usage?["prompt_tokens"]), HttpLanguageModels.Int(usage?["completion_tokens"]));
         }
 
+        // Azure's v1 API (endpoint ending in /openai/v1) takes the deployment as "model" and has no api-version.
+        private bool IsAzureV1() => connection.Provider == LlmProviders.AzureOpenAI
+            && string.IsNullOrWhiteSpace(connection.ApiVersion)
+            && connection.Endpoint!.TrimEnd('/').EndsWith("/openai/v1", StringComparison.OrdinalIgnoreCase);
+
         private Uri Url() => connection.Provider switch
         {
+            LlmProviders.AzureOpenAI when IsAzureV1() => HttpLanguageModels.Combine(connection.Endpoint!, "chat/completions"),
             LlmProviders.AzureOpenAI => HttpLanguageModels.Combine(connection.Endpoint!,
                 $"openai/deployments/{Uri.EscapeDataString(connection.Model)}/chat/completions?api-version={Uri.EscapeDataString(connection.ApiVersion ?? LlmProviders.DefaultAzureApiVersion)}"),
             _ => HttpLanguageModels.Combine(connection.Endpoint ?? "https://api.openai.com/v1", "chat/completions")

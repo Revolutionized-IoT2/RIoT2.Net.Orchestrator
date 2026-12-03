@@ -113,6 +113,8 @@ namespace RIoT2.Net.Orchestrator.Services.Llm
             }
             if (request.ApiVersion is { Length: > 40 })
                 yield return "The API version is too long.";
+            else if (!string.IsNullOrWhiteSpace(request.ApiVersion) && !ApiVersionPattern().IsMatch(request.ApiVersion.Trim()))
+                yield return "The API version must look like 2024-10-21 or 2025-03-01-preview; leave it empty for the default.";
             if (request.ApiKey is { Length: > 1000 })
                 yield return "The API key is too long.";
             if (request.Temperature is < 0 or > 2)
@@ -120,6 +122,9 @@ namespace RIoT2.Net.Orchestrator.Services.Llm
             if (request.MaxOutputTokens is < 1 or > MaxOutputTokensLimit)
                 yield return $"The answer limit must be 1-{MaxOutputTokensLimit} tokens.";
         }
+
+        [GeneratedRegex(@"^\d{4}-\d{2}-\d{2}(-preview)?$")]
+        private static partial Regex ApiVersionPattern();
 
         [GeneratedRegex(@"^[A-Za-z0-9 _.\-]+$")]
         private static partial Regex NamePattern();
