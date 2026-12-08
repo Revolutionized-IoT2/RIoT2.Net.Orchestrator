@@ -5,6 +5,12 @@ then builds and pushes the Docker image to GitHub Container Registry.
 
 ## [Unreleased]
 
+## [1.28.1] - 2026-12-08
+
+- Fixed: updated to `RIoT2.Core.*` 2.5.1, which overrides `ReadAsPropertyName` and `WriteAsPropertyName` on
+  `LenientStringConverter`. Stored node configurations with `ValueSchema.Properties` (such as a forecast schema)
+  failed to load at startup with `NotSupportedException`, leaving `GET /api/nodes/{id}/configuration` returning `404`.
+
 ## [1.28.0] - 2026-12-01
 
 A node's documents for the UI, such as the EV charging cost report
